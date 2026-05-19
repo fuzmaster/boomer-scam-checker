@@ -18,10 +18,10 @@ export function WarningChecklist({ selected, onChange }: WarningChecklistProps) 
   return (
     <section className="space-y-4" aria-labelledby="warning-heading">
       <div className="space-y-2">
-        <h2 id="warning-heading" className="text-2xl font-bold text-slate-950">
+        <h2 id="warning-heading" className="text-2xl font-bold text-clearview-text">
           Check any warning signs
         </h2>
-        <p className="text-lg leading-7 text-slate-700">
+        <p className="text-lg leading-7 text-clearview-muted">
           If any of these are true, check the box.
         </p>
       </div>
@@ -30,13 +30,13 @@ export function WarningChecklist({ selected, onChange }: WarningChecklistProps) 
         {WARNING_FLAGS.map((flag) => (
           <label
             key={flag.id}
-            className="flex cursor-pointer gap-3 rounded-lg border-2 border-slate-200 bg-white p-4 text-slate-950 transition hover:border-blue-300 hover:bg-blue-50"
+            className="flex min-h-12 cursor-pointer gap-3 rounded-clearview border-2 border-clearview-border bg-white p-4 text-clearview-text transition hover:border-clearview-blue hover:bg-clearview-highlight"
           >
             <input
               type="checkbox"
               checked={selected.includes(flag.id)}
               onChange={() => toggleFlag(flag.id)}
-              className="mt-1 h-6 w-6 shrink-0 rounded border-slate-400 text-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="mt-1 h-6 w-6 shrink-0 rounded border-clearview-border text-clearview-blue focus:ring-4 focus:ring-clearview-highlight"
             />
             <span className="text-lg font-semibold leading-7">{flag.label}</span>
           </label>

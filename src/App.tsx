@@ -60,38 +60,38 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-950">
+    <main className="min-h-screen overflow-x-hidden bg-white text-clearview-text">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <header className="rounded-clearview border-2 border-clearview-border bg-white p-5 shadow-sm sm:p-7">
           <div className="flex flex-col gap-4">
             <div className="flex items-start gap-3">
-              <div className="rounded-full bg-blue-700 p-3 text-white">
+              <div className="rounded-clearview bg-clearview-blue p-3 text-white">
                 <ShieldCheck className="h-8 w-8" aria-hidden="true" />
               </div>
               <div className="space-y-2">
-                <p className="text-base font-bold uppercase tracking-wide text-blue-800">Private browser check</p>
-                <h1 className="text-4xl font-extrabold leading-tight text-slate-950 sm:text-5xl">
+                <p className="text-base font-bold uppercase tracking-wide text-clearview-blue">Private browser check</p>
+                <h1 className="text-4xl font-extrabold leading-tight text-clearview-text sm:text-5xl">
                   Boomer Scam Checker
                 </h1>
               </div>
             </div>
 
-            <p className="max-w-3xl text-xl leading-8 text-slate-800">
+            <p className="max-w-3xl text-xl leading-8 text-clearview-muted">
               Paste a suspicious text, email, or social media message to check for common scam red flags before you
               click, reply, send money, or share personal information.
             </p>
 
-            <div className="rounded-lg border-2 border-blue-200 bg-blue-50 p-4 text-lg font-semibold leading-7 text-slate-950">
+            <div className="rounded-clearview border-2 border-clearview-blue bg-clearview-highlight p-4 text-lg font-semibold leading-7 text-clearview-text">
               Privacy note: all checking happens locally in your browser. Your message is not uploaded, saved, or sent
               anywhere.
             </div>
           </div>
         </header>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <section className="rounded-clearview border-2 border-clearview-border bg-white p-5 shadow-sm sm:p-7">
           <div className="space-y-8">
             <MessageInput value={message} onChange={handleMessageChange} onClear={() => handleMessageChange("")} />
-            <div className="h-px bg-slate-200" />
+            <div className="h-px bg-clearview-border" />
             <WarningChecklist selected={selectedFlags} onChange={handleFlagsChange} />
           </div>
         </section>
@@ -100,7 +100,7 @@ export default function App() {
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-lg border-2 border-red-300 bg-red-50 p-4 text-lg font-bold leading-7 text-red-900"
+              className="flex items-start gap-3 rounded-clearview border-2 border-clearview-red bg-red-50 p-4 text-lg font-bold leading-7 text-clearview-red"
             >
               <AlertCircle className="mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
               <p>{error}</p>
@@ -111,7 +111,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleCheck}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-4 text-xl font-extrabold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-clearview bg-clearview-blue px-6 py-4 text-xl font-extrabold text-white shadow-sm transition hover:bg-clearview-blue-dark focus:outline-none focus:ring-4 focus:ring-clearview-highlight"
             >
               <Search className="h-6 w-6" aria-hidden="true" />
               Check Message
@@ -119,7 +119,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-slate-300 bg-white px-6 py-4 text-xl font-extrabold text-slate-950 transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-blue-100 sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-clearview border-2 border-clearview-border bg-white px-6 py-4 text-xl font-extrabold text-clearview-text transition hover:bg-clearview-highlight focus:outline-none focus:ring-4 focus:ring-clearview-highlight sm:w-auto"
             >
               <RotateCcw className="h-6 w-6" aria-hidden="true" />
               Reset
@@ -129,7 +129,7 @@ export default function App() {
 
         {result ? <ResultCard result={result} /> : null}
 
-        <footer className="rounded-xl border border-slate-200 bg-white p-5 text-lg leading-7 text-slate-800 shadow-sm">
+        <footer className="rounded-clearview border-2 border-clearview-border bg-white p-5 text-lg leading-7 text-clearview-muted shadow-sm">
           <p>
             Safety disclaimer: this tool is a guide and cannot guarantee whether something is safe or a scam. When in
             doubt, pause before acting and verify through a known phone number or official website.
